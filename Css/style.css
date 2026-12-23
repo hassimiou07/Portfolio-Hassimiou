@@ -299,9 +299,9 @@ body.home main { height: calc(100vh - var(--topbar-h)); height: calc(100dvh - va
 }
 .terminal__bar { display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
 .dots { display: flex; gap: 7px; }
-.dots i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
-.dots i:nth-child(2) { background: #febc2e; }
-.dots i:nth-child(3) { background: #28c840; }
+.dots button { position: relative; border: 0; padding: 0; width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+.dots button:nth-child(2) { background: #febc2e; }
+.dots button:nth-child(3) { background: #28c840; }
 .terminal__title { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); flex: 1; text-align: center; }
 .terminal__skip { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); background: none; border: 1px solid var(--line-2); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
 .terminal__skip:hover { color: var(--green); border-color: var(--green); }

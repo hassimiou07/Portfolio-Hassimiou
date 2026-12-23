@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hassimiou BARRY · Portfolio</title>
   <meta name="description" content="Portfolio de Hassimiou BARRY, étudiant en BUT2 Informatique à Grenoble : cybersécurité, DevSecOps et pentest éthique.">
-  <meta name="theme-color" content="#070b10">
+  <meta name="theme-color" content="#0d1b23">
   <link rel="canonical" href="https://hassimiou07.github.io/Portfolio-Hassimiou/">
   <link rel="icon" href="Img/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
@@ -15,10 +15,17 @@
   <meta property="og:image" content="https://hassimiou07.github.io/Portfolio-Hassimiou/Img/hassimiou.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/geometries/RoundedBoxGeometry.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/renderers/CSS3DRenderer.js">
+  <link rel="modulepreload" href="js/3d/kit.js">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="stylesheet" href="Css/style.css">
+  <link rel="stylesheet" href="Css/3d.css">
   <link rel="stylesheet" href="Css/themes.css">
 </head>
 <body class="home">
@@ -40,9 +47,39 @@
     </div>
   </header>
   <main id="main">
+    <script>
+      // La 3D n'est tentée que si le navigateur a WebGL ; sans nouvelles après 8 s, on affiche la version simple.
+      (function () {
+        var root = document.documentElement;
+        try { if (document.createElement('canvas').getContext('webgl2')) root.classList.add('want-3d'); } catch (e) {}
+        window.stageReady = new Promise(function (done) {
+          if (!root.classList.contains('want-3d')) return done();
+          window.addEventListener('stage-ready', done, { once: true });
+          setTimeout(function () { root.classList.remove('want-3d'); done(); }, 8000);
+        });
+      })();
+    </script>
+    <div id="stage" data-photo="Img/hassimiou.jpeg">
+    <section class="stage-intro">
+      <h1>Hassimiou BARRY</h1>
+      <p class="role">Cybersécurité · DevSecOps · Pentest éthique</p>
+      <p>Stage DevSecOps / cybersécurité, avril 2027</p>
+      <div class="btn-row">
+        <button class="btn" type="button" id="stage-enter"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Ouvrir le terminal</button>
+      </div>
+    </section>
+    <a class="stage-link" data-object="about" href="About.html">À propos</a>
+    <a class="stage-link" data-object="projects" href="Projects.html">Projets</a>
+    <a class="stage-link" data-object="pentest" href="Pentest.html">Pentest</a>
+    <a class="stage-link" data-object="contact" href="Contact.html">Contact</a>
+    <button class="btn btn--ghost stage-back" type="button" id="stage-back" hidden><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Revenir au bureau</button>
     <section class="terminal" aria-label="Terminal du portfolio">
       <div class="terminal__bar">
-        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="dots">
+          <button type="button" id="term-close" title="Fermer" aria-label="Fermer le terminal" disabled></button>
+          <button type="button" id="term-min" title="Réduire" aria-label="Réduire le terminal" disabled></button>
+          <button type="button" id="term-full" title="Plein écran" aria-label="Plein écran" disabled></button>
+        </span>
         <span class="terminal__title">visiteur@portfolio: ~</span>
         <button class="terminal__skip" id="skip" type="button">Passer l'animation</button>
       </div>
@@ -54,6 +91,7 @@
         </form>
       </div>
     </section>
+    </div>
     <noscript>
       <p class="container noscript">Ce terminal demande JavaScript. Utilisez le menu pour naviguer : À propos, Projets, Pentest, Contact.</p>
     </noscript>
@@ -95,5 +133,6 @@
 
   <script src="js/site.js" defer></script>
   <script src="js/terminal.js" defer></script>
+  <script type="module" src="js/3d/room.js"></script>
 </body>
 </html>

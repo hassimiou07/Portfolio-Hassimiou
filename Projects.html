@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Compétences et projets · Hassimiou BARRY</title>
   <meta name="description" content="Les six compétences du BUT Informatique de Hassimiou BARRY et les projets qui les démontrent : BlaiseConnect, GenEvent, projets universitaires et labs de pentest.">
-  <meta name="theme-color" content="#070b10">
+  <meta name="theme-color" content="#0d1b23">
   <link rel="canonical" href="https://hassimiou07.github.io/Portfolio-Hassimiou/Projects.html">
   <link rel="icon" href="Img/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
@@ -15,10 +15,16 @@
   <meta property="og:image" content="https://hassimiou07.github.io/Portfolio-Hassimiou/Img/hassimiou.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/geometries/RoundedBoxGeometry.js">
+  <link rel="modulepreload" href="js/3d/kit.js">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="stylesheet" href="Css/style.css">
+  <link rel="stylesheet" href="Css/3d.css">
   <link rel="stylesheet" href="Css/themes.css">
 </head>
 <body class="">
@@ -40,16 +46,19 @@
     </div>
   </header>
   <main id="main">
-<section class="page-head container">
+<section class="page-head container page-head--3d">
+      <div>
       <p class="prompt"><span class="prompt__ps">$</span> ls ./competences ./projets</p>
       <h1>Compétences et projets</h1>
       <p class="lead">Les six compétences du BUT Informatique, chacune démontrée par des projets. Choisissez une compétence pour filtrer les projets, ou ouvrez un projet pour le détail.</p>
+      </div>
+      <div class="object3d" data-object="projects" data-photo="Img/hassimiou.jpeg"></div>
     </section>
     <section class="container block">
       <h2 id="competences-title">Les six compétences du BUT</h2>
       <div class="grid grid--3" role="group" aria-labelledby="competences-title">
         <button type="button" class="card card--skill card--filter" data-filter="tester" data-label="Tester" aria-pressed="false">
-        <span class="card__media"><i class="fa-solid fa-user-secret" aria-hidden="true"></i></span>
+        <span class="card__media"><span class="cap"><i class="fa-solid fa-user-secret" aria-hidden="true"></i></span></span>
         <span class="card__body">
           <span class="card__title">Tester</span>
           <span class="card__text">Évaluer la sécurité de systèmes dans un cadre autorisé, identifier les vulnérabilités et proposer des corrections.</span>
@@ -57,7 +66,7 @@
         </span>
       </button>
         <button type="button" class="card card--skill card--filter" data-filter="administrer" data-label="Administrer" aria-pressed="false">
-        <span class="card__media"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></span>
+        <span class="card__media"><span class="cap"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></span></span>
         <span class="card__body">
           <span class="card__title">Administrer</span>
           <span class="card__text">Installer, configurer, mettre à disposition et maintenir des services et des réseaux.</span>
@@ -65,7 +74,7 @@
         </span>
       </button>
         <button type="button" class="card card--skill card--filter" data-filter="realiser" data-label="Réaliser" aria-pressed="false">
-        <span class="card__media"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+        <span class="card__media"><span class="cap"><i class="fa-solid fa-code" aria-hidden="true"></i></span></span>
         <span class="card__body">
           <span class="card__title">Réaliser</span>
           <span class="card__text">Développer : concevoir, coder, tester et intégrer une solution informatique pour un client.</span>
@@ -73,7 +82,7 @@
         </span>
       </button>
         <button type="button" class="card card--skill card--filter" data-filter="optimiser" data-label="Optimiser" aria-pressed="false">
-        <span class="card__media"><i class="fa-solid fa-gears" aria-hidden="true"></i></span>
+        <span class="card__media"><span class="cap"><i class="fa-solid fa-gears" aria-hidden="true"></i></span></span>
         <span class="card__body">
           <span class="card__title">Optimiser</span>
           <span class="card__text">Optimiser des applications selon des critères précis : temps d'exécution, consommation de ressources.</span>
@@ -81,7 +90,7 @@
         </span>
       </button>
         <button type="button" class="card card--skill card--filter" data-filter="gerer" data-label="Gérer" aria-pressed="false">
-        <span class="card__media"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
+        <span class="card__media"><span class="cap"><i class="fa-solid fa-database" aria-hidden="true"></i></span></span>
         <span class="card__body">
           <span class="card__title">Gérer</span>
           <span class="card__text">Concevoir, administrer et exploiter les données de l'entreprise, et mettre à disposition les informations utiles au pilotage.</span>
@@ -89,7 +98,7 @@
         </span>
       </button>
         <button type="button" class="card card--skill card--filter" data-filter="collaborer" data-label="Collaborer" aria-pressed="false">
-        <span class="card__media"><i class="fa-solid fa-people-group" aria-hidden="true"></i></span>
+        <span class="card__media"><span class="cap"><i class="fa-solid fa-people-group" aria-hidden="true"></i></span></span>
         <span class="card__body">
           <span class="card__title">Collaborer</span>
           <span class="card__text">Acquérir, développer et exploiter les aptitudes nécessaires pour travailler efficacement dans une équipe informatique.</span>
@@ -109,7 +118,7 @@
         <section class="proj-group" aria-labelledby="g-equipe">
           <div class="group__head"><h3 class="group__title" id="g-equipe">Réalisations en équipe</h3><span class="group__note">Applications développées à plusieurs</span></div>
           <div class="grid grid--3">
-            <a class="card" data-comp="realiser collaborer administrer" href="projects/blaiseconnect.html"><div class="card__media"><i class="fa-solid fa-school" aria-hidden="true"></i></div>
+            <a class="card" data-comp="realiser collaborer administrer" href="projects/blaiseconnect.html"><div class="card__media"><span class="cap"><i class="fa-solid fa-school" aria-hidden="true"></i></span></div>
       <div class="card__body">
         <p class="card__kind">Projet d'équipe</p>
         <h3 class="card__title">BlaiseConnect</h3>
@@ -118,7 +127,7 @@
         <ul class="tags"><li>React</li><li>FastAPI</li><li>PostgreSQL</li><li>Docker</li></ul>
         <p class="card__comps"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Réaliser · Collaborer · Administrer</p>
       </div><span class="card__more">Voir le projet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
-            <a class="card" data-comp="realiser collaborer" href="projects/genevent.html"><div class="card__media"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div>
+            <a class="card" data-comp="realiser collaborer" href="projects/genevent.html"><div class="card__media"><span class="cap"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span></div>
       <div class="card__body">
         <p class="card__kind">Projet universitaire · 2026</p>
         <h3 class="card__title">GenEvent</h3>
@@ -132,7 +141,7 @@
         <section class="proj-group" aria-labelledby="g-securite">
           <div class="group__head"><h3 class="group__title" id="g-securite">Cybersécurité</h3><span class="group__note">Labs et entraînement en environnement autorisé</span></div>
           <div class="grid grid--3">
-            <a class="card" data-comp="tester pentest" href="Pentest/metasploit.html"><div class="card__media"><img class="card__logo" src="Img/metasploit.svg" alt="" loading="lazy"></div>
+            <a class="card" data-comp="tester pentest" href="Pentest/metasploit.html"><div class="card__media"><span class="cap cap--logo"><img class="card__logo" src="Img/metasploit.svg" alt="" loading="lazy"></span></div>
       <div class="card__body">
         <p class="card__kind">Lab pentest · 2024</p>
         <h3 class="card__title">Tests avec Metasploit</h3>
@@ -141,7 +150,7 @@
         <ul class="tags"><li>Metasploit</li><li>Metasploitable</li><li>Validation de vulnérabilité</li></ul>
         <p class="card__comps"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Tester</p>
       </div><span class="card__more">Voir le projet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
-            <a class="card" data-comp="tester pentest" href="Pentest/ghidra.html"><div class="card__media"><img class="card__logo" src="Img/ghidra.png" alt="" loading="lazy"></div>
+            <a class="card" data-comp="tester pentest" href="Pentest/ghidra.html"><div class="card__media"><span class="cap cap--logo"><img class="card__logo" src="Img/ghidra.png" alt="" loading="lazy"></span></div>
       <div class="card__body">
         <p class="card__kind">Lab pentest</p>
         <h3 class="card__title">Reverse engineering</h3>
@@ -150,7 +159,7 @@
         <ul class="tags"><li>Ghidra</li><li>Analyse statique</li><li>Désassemblage</li></ul>
         <p class="card__comps"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Tester</p>
       </div><span class="card__more">Voir le projet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
-            <a class="card" data-comp="tester pentest" href="Pentest/root-me.html"><div class="card__media"><img class="card__logo" src="Img/rootme.svg" alt="" loading="lazy"></div>
+            <a class="card" data-comp="tester pentest" href="Pentest/root-me.html"><div class="card__media"><span class="cap cap--logo"><img class="card__logo" src="Img/rootme.svg" alt="" loading="lazy"></span></div>
       <div class="card__body">
         <p class="card__kind">Entraînement</p>
         <h3 class="card__title">Challenges Root-Me</h3>
@@ -164,7 +173,7 @@
         <section class="proj-group" aria-labelledby="g-encours">
           <div class="group__head"><h3 class="group__title" id="g-encours">En cours</h3><span class="group__note">2026 – 2027</span></div>
           <div class="grid grid--3">
-            <article class="card card--static" data-comp="realiser gerer collaborer"><div class="card__media"><i class="fa-solid fa-hands-holding-circle" aria-hidden="true"></i></div>
+            <article class="card card--static" data-comp="realiser gerer collaborer"><div class="card__media"><span class="cap"><i class="fa-solid fa-hands-holding-circle" aria-hidden="true"></i></span></div>
       <div class="card__body">
         <p class="card__kind is-live">Projet universitaire · en cours · 2026 – 2027</p>
         <h3 class="card__title">Application client-serveur sécurisée</h3>
@@ -173,7 +182,7 @@
         <ul class="tags"><li>Client-serveur</li><li>Base de données</li><li>Sécurité</li></ul>
         <p class="card__comps"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Réaliser · Gérer · Collaborer</p>
       </div></article>
-            <article class="card card--static" data-comp="administrer"><div class="card__media"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></div>
+            <article class="card card--static" data-comp="administrer"><div class="card__media"><span class="cap"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></span></div>
       <div class="card__body">
         <p class="card__kind is-live">Projet universitaire · en cours · 2026 – 2027</p>
         <h3 class="card__title">Déployer et sécuriser des services dans un réseau</h3>
@@ -187,7 +196,7 @@
         <section class="proj-group" aria-labelledby="g-but1">
           <div class="group__head"><h3 class="group__title" id="g-but1">Projets universitaires de BUT1</h3><span class="group__note">2025 – 2026</span></div>
           <div class="grid grid--3">
-            <a class="card" data-comp="realiser optimiser" href="SAE3.html"><div class="card__media"><i class="fa-solid fa-robot" aria-hidden="true"></i></div>
+            <a class="card" data-comp="realiser optimiser" href="SAE3.html"><div class="card__media"><span class="cap"><i class="fa-solid fa-robot" aria-hidden="true"></i></span></div>
       <div class="card__body">
         <p class="card__kind">Projet universitaire · 2025 – 2026</p>
         <h3 class="card__title">Chatbot de culture générale</h3>
@@ -196,7 +205,7 @@
         <ul class="tags"><li>Java</li><li>Indexation</li><li>Thésaurus</li><li>Algorithmes</li></ul>
         <p class="card__comps"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Réaliser · Optimiser</p>
       </div><span class="card__more">Voir le projet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
-            <a class="card" data-comp="gerer" href="SAE2.html"><div class="card__media"><i class="fa-solid fa-database" aria-hidden="true"></i></div>
+            <a class="card" data-comp="gerer" href="SAE2.html"><div class="card__media"><span class="cap"><i class="fa-solid fa-database" aria-hidden="true"></i></span></div>
       <div class="card__body">
         <p class="card__kind">Projet universitaire · 2025 – 2026</p>
         <h3 class="card__title">Base de données Le Tourmentin</h3>
@@ -205,7 +214,7 @@
         <ul class="tags"><li>PostgreSQL</li><li>MySQL</li><li>SQL</li><li>Modélisation</li></ul>
         <p class="card__comps"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Gérer</p>
       </div><span class="card__more">Voir le projet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
-            <a class="card" data-comp="collaborer realiser" href="SAE4.html"><div class="card__media"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></div>
+            <a class="card" data-comp="collaborer realiser" href="SAE4.html"><div class="card__media"><span class="cap"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span></div>
       <div class="card__body">
         <p class="card__kind">Projet universitaire · 2025 – 2026</p>
         <h3 class="card__title">Site web institutionnel HARDIS GROUPE</h3>
@@ -214,7 +223,7 @@
         <ul class="tags"><li>HTML5</li><li>CSS3</li><li>Responsive</li><li>Whimsical</li></ul>
         <p class="card__comps"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Collaborer · Réaliser</p>
       </div><span class="card__more">Voir le projet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
-            <a class="card" data-comp="administrer" href="SAE1.html"><div class="card__media"><i class="fa-linux fa-brands" aria-hidden="true"></i></div>
+            <a class="card" data-comp="administrer" href="SAE1.html"><div class="card__media"><span class="cap"><i class="fa-linux fa-brands" aria-hidden="true"></i></span></div>
       <div class="card__body">
         <p class="card__kind">Projet universitaire · Novembre 2025</p>
         <h3 class="card__title">Installation Debian 13 et IntelliJ IDEA</h3>
@@ -241,5 +250,6 @@
   </footer>
   <script src="js/site.js" defer></script>
 
+  <script type="module" src="js/3d/hero.js"></script>
 </body>
 </html>

@@ -33,7 +33,12 @@ function socialLinks(root) {
       </ul>`;
 }
 
+// three.js (rendu 3D) : version figée, chargée seulement par les pages qui ont un objet 3D.
+const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.1';
+const importMap = JSON.stringify({ imports: { three: `${THREE_URL}/build/three.module.min.js`, 'three/addons/': `${THREE_URL}/examples/jsm/` } });
+
 function layout({ rel, title, description, active = '', body, bodyClass = '', scripts = [] }) {
+  const module3d = bodyClass.includes('home') ? 'js/3d/room.js' : body.includes('object3d') ? 'js/3d/hero.js' : '';
   const root = depthRoot(rel);
   const fullTitle = rel === 'index.html' ? `${P.name} · Portfolio` : `${title} · ${P.name}`;
   const url = P.siteUrl + (rel === 'index.html' ? '' : rel);
@@ -47,7 +52,7 @@ function layout({ rel, title, description, active = '', body, bodyClass = '', sc
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(fullTitle)}</title>
   <meta name="description" content="${esc(description)}">
-  <meta name="theme-color" content="#070b10">
+  <meta name="theme-color" content="#0d1b23">
   <link rel="canonical" href="${url}">
   <link rel="icon" href="${root}Img/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
@@ -57,10 +62,14 @@ function layout({ rel, title, description, active = '', body, bodyClass = '', sc
   <meta property="og:image" content="${P.siteUrl}${P.photo}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+${module3d ? `  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script type="importmap">${importMap}</script>
+${[`${THREE_URL}/build/three.module.min.js`, `${THREE_URL}/examples/jsm/geometries/RoundedBoxGeometry.js`, ...(bodyClass.includes('home') ? [`${THREE_URL}/examples/jsm/renderers/CSS3DRenderer.js`] : []), `${root}js/3d/kit.js`].map((u) => `  <link rel="modulepreload" href="${u}">`).join('\n')}
+` : ''}  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="stylesheet" href="${root}Css/style.css">
+  <link rel="stylesheet" href="${root}Css/3d.css">
   <link rel="stylesheet" href="${root}Css/themes.css">
 </head>
 <body class="${bodyClass}">
@@ -88,6 +97,7 @@ ${bodyClass.includes('home') ? '' : `  <footer class="footer">
   </footer>`}
   <script src="${root}js/site.js" defer></script>
 ${scripts.map((s) => `  <script src="${root}${s}" defer></script>`).join('\n')}
+${module3d ? `  <script type="module" src="${root}${module3d}"></script>` : ''}
 </body>
 </html>
 `;
@@ -102,11 +112,14 @@ function crumbs(root, trail) {
   return `<nav class="crumbs container" aria-label="Fil d'Ariane">${items}</nav>`;
 }
 
-function pageHead({ prompt, title, lead }) {
-  return `<section class="page-head container">
+function pageHead({ prompt, title, lead, object = '' }) {
+  return `<section class="page-head container${object ? ' page-head--3d' : ''}">
+      <div>
       <p class="prompt"><span class="prompt__ps">$</span> ${esc(prompt)}</p>
       <h1>${esc(title)}</h1>
       ${lead ? `<p class="lead">${esc(lead)}</p>` : ''}
+      </div>
+      ${object ? `<div class="object3d" data-object="${object}" data-photo="${P.photo}"></div>` : ''}
     </section>`;
 }
 
@@ -124,7 +137,7 @@ function projectCard(p, root) {
   const comp = [...p.competences, ...(p.tags || [])].join(' ');
   const kind = [p.kind, p.period].filter(Boolean).join(' · ');
   const live = /en cours/i.test(p.kind) ? ' is-live' : '';
-  const inner = `<div class="card__media">${media(p, root)}</div>
+  const inner = `<div class="card__media"><span class="cap${p.logo ? ' cap--logo' : ''}">${media(p, root)}</span></div>
       <div class="card__body">
         <p class="card__kind${live}">${esc(kind)}</p>
         <h3 class="card__title">${esc(p.title)}</h3>
@@ -187,7 +200,7 @@ function detailPage(p) {
   const body = `${crumbs(root, trail)}
     <article class="container detail">
       <header class="detail__head">
-        <div class="detail__media">${media(p, root)}</div>
+        <div class="detail__media object3d" data-object="keycap">${media(p, root)}</div>
         <div>
           <p class="card__kind${/en cours/i.test(p.kind) ? ' is-live' : ''}">${esc([p.kind, p.period].filter(Boolean).join(' · '))}</p>
           <h1>${esc(p.title)}</h1>
@@ -220,7 +233,7 @@ function projectsPage() {
     .map((c) => {
       const n = D.projects.filter((p) => p.competences.includes(c.id)).length;
       return `<button type="button" class="card card--skill card--filter" data-filter="${c.id}" data-label="${esc(c.title)}" aria-pressed="false">
-        <span class="card__media"><i class="${fa(c.icon)}" aria-hidden="true"></i></span>
+        <span class="card__media"><span class="cap"><i class="${fa(c.icon)}" aria-hidden="true"></i></span></span>
         <span class="card__body">
           <span class="card__title">${esc(c.title)}</span>
           <span class="card__text">${esc(c.summary)}</span>
@@ -231,6 +244,7 @@ function projectsPage() {
     .join('\n        ');
   const body = `${pageHead({
     prompt: 'ls ./competences ./projets',
+    object: 'projects',
     title: 'Compétences et projets',
     lead: 'Les six compétences du BUT Informatique, chacune démontrée par des projets. Choisissez une compétence pour filtrer les projets, ou ouvrez un projet pour le détail.',
   })}
@@ -285,7 +299,7 @@ function redirects() {
 
 function pentestPages() {
   const labs = D.projects.filter((p) => (p.tags || []).includes('pentest'));
-  const hubBody = `${pageHead({ prompt: 'cd ./pentest', title: 'Pentest éthique', lead: D.pentest.intro })}
+  const hubBody = `${pageHead({ prompt: 'cd ./pentest', object: 'pentest', title: 'Pentest éthique', lead: D.pentest.intro })}
     <section class="container block">
       <div class="grid grid--4">
         ${D.pentest.principles.map((i) => `<div class="tile"><i class="${fa(i.icon)}" aria-hidden="true"></i><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></div>`).join('\n        ')}
@@ -293,7 +307,7 @@ function pentestPages() {
     </section>
     <section class="container block">
       <h2>Mes labs</h2>
-      <p class="callout"><i class="fa-solid fa-user-secret" aria-hidden="true"></i> Ces labs démontrent la compétence « Tester » du BUT. <a href="Projects.html#tester">Voir cette compétence avec tous ses projets</a>.</p>
+      <p class="callout"><i class="fa-solid fa-user-secret" aria-hidden="true"></i> Ces labs démontrent la compétence « Tester ». <a href="Projects.html#tester">Voir cette compétence avec tous ses projets</a>.</p>
       <div class="grid grid--3">
         ${labs.map((p) => projectCard(p, '')).join('\n        ')}
       </div>
@@ -302,12 +316,12 @@ function pentestPages() {
       <h2>Comprendre la démarche</h2>
       <div class="grid grid--2">
         <a class="card card--link" href="Pentest/methodologie.html">
-          <div class="card__media"><i class="fa-solid fa-route" aria-hidden="true"></i></div>
+          <div class="card__media"><span class="cap"><i class="fa-solid fa-route" aria-hidden="true"></i></span></div>
           <div class="card__body"><h3 class="card__title">Méthodologie</h3><p class="card__text">Le cadre d'un test d'intrusion, ses six phases, et où elles apparaissent dans mes labs.</p></div>
           <span class="card__more">Lire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
         </a>
         <a class="card card--link" href="Pentest/outils.html">
-          <div class="card__media"><i class="fa-solid fa-toolbox" aria-hidden="true"></i></div>
+          <div class="card__media"><span class="cap"><i class="fa-solid fa-toolbox" aria-hidden="true"></i></span></div>
           <div class="card__body"><h3 class="card__title">Outils</h3><p class="card__text">Metasploit, Ghidra, Burp Suite, Root-Me : à quoi ils servent et où je les utilise.</p></div>
           <span class="card__more">Découvrir <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
         </a>
@@ -370,7 +384,7 @@ function pentestPages() {
 function aboutPage() {
   const body = `${pageHead({ prompt: 'cat about.md', title: 'À propos', lead: P.tagline })}
     <section class="container block about">
-      <div class="about__photo"><img src="${P.photo}" alt="Portrait de ${esc(P.name)}" width="220" height="220"></div>
+      <div class="about__photo object3d" data-object="about" data-photo="${P.photo}"><img src="${P.photo}" alt="Portrait de ${esc(P.name)}" width="220" height="220"></div>
       <div>
         ${P.bio.map((t) => `<p>${esc(t)}</p>`).join('\n        ')}
         <p class="callout"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <strong>Je cherche :</strong> ${esc(P.searching)}. ${esc(P.availability)}.</p>
@@ -434,7 +448,7 @@ function contactPage() {
     ['fa-brands fa-linkedin', 'LinkedIn', 'Hassimiou Barry', P.linkedin],
     ['fa-solid fa-location-dot', 'Localisation', P.location, ''],
   ];
-  const body = `${pageHead({ prompt: 'mail -s "Bonjour"', title: 'Contact', lead: `${P.searching}. ${P.availability}.` })}
+  const body = `${pageHead({ prompt: 'mail -s "Bonjour"', object: 'contact', title: 'Contact', lead: `${P.searching}. ${P.availability}.` })}
     <section class="container contact">
       <div class="grid grid--2">
         <div class="stack">
@@ -520,9 +534,37 @@ function homePage() {
   };
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
   const stack = ['Linux', 'Java', 'PHP', 'JavaScript', 'React', 'PostgreSQL', 'Docker', 'Metasploit', 'Burp Suite'];
-  const body = `    <section class="terminal" aria-label="Terminal du portfolio">
+  const objects = [['about', 'About.html', 'À propos'], ['projects', 'Projects.html', 'Projets'], ['pentest', 'Pentest.html', 'Pentest'], ['contact', 'Contact.html', 'Contact']];
+  const body = `    <script>
+      // La 3D n'est tentée que si le navigateur a WebGL ; sans nouvelles après 8 s, on affiche la version simple.
+      (function () {
+        var root = document.documentElement;
+        try { if (document.createElement('canvas').getContext('webgl2')) root.classList.add('want-3d'); } catch (e) {}
+        window.stageReady = new Promise(function (done) {
+          if (!root.classList.contains('want-3d')) return done();
+          window.addEventListener('stage-ready', done, { once: true });
+          setTimeout(function () { root.classList.remove('want-3d'); done(); }, 8000);
+        });
+      })();
+    </script>
+    <div id="stage" data-photo="${P.photo}">
+    <section class="stage-intro">
+      <h1>${esc(P.name)}</h1>
+      <p class="role">${esc(P.tagline)}</p>
+      <p>${esc(P.searching)}</p>
+      <div class="btn-row">
+        <button class="btn" type="button" id="stage-enter"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Ouvrir le terminal</button>
+      </div>
+    </section>
+    ${objects.map(([id, href, label]) => `<a class="stage-link" data-object="${id}" href="${href}">${label}</a>`).join('\n    ')}
+    <button class="btn btn--ghost stage-back" type="button" id="stage-back" hidden><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Revenir au bureau</button>
+    <section class="terminal" aria-label="Terminal du portfolio">
       <div class="terminal__bar">
-        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="dots">
+          <button type="button" id="term-close" title="Fermer" aria-label="Fermer le terminal" disabled></button>
+          <button type="button" id="term-min" title="Réduire" aria-label="Réduire le terminal" disabled></button>
+          <button type="button" id="term-full" title="Plein écran" aria-label="Plein écran" disabled></button>
+        </span>
         <span class="terminal__title">visiteur@portfolio: ~</span>
         <button class="terminal__skip" id="skip" type="button">Passer l'animation</button>
       </div>
@@ -534,6 +576,7 @@ function homePage() {
         </form>
       </div>
     </section>
+    </div>
     <noscript>
       <p class="container noscript">Ce terminal demande JavaScript. Utilisez le menu pour naviguer : À propos, Projets, Pentest, Contact.</p>
     </noscript>

@@ -19,6 +19,24 @@
     });
   }
 
+  // Relief : les cartes s'inclinent vers la souris
+  if (window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+    document.querySelectorAll('.card').forEach((card) => {
+      card.parentElement.classList.add('tilt');
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.classList.add('is-tilting');
+        card.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width) - 0.5) * 9}deg`);
+        card.style.setProperty('--rx', `${(0.5 - ((e.clientY - r.top) / r.height)) * 7}deg`);
+      });
+      card.addEventListener('pointerleave', () => {
+        card.classList.remove('is-tilting');
+        card.style.removeProperty('--rx');
+        card.style.removeProperty('--ry');
+      });
+    });
+  }
+
   const grid = document.getElementById('project-grid');
   if (grid) {
     const buttons = Array.from(document.querySelectorAll('[data-filter]'));

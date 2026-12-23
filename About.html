@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>À propos · Hassimiou BARRY</title>
   <meta name="description" content="Hassimiou BARRY, étudiant en BUT2 Informatique à Grenoble, passionné de cybersécurité et futur pentester éthique.">
-  <meta name="theme-color" content="#070b10">
+  <meta name="theme-color" content="#0d1b23">
   <link rel="canonical" href="https://hassimiou07.github.io/Portfolio-Hassimiou/About.html">
   <link rel="icon" href="Img/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
@@ -15,10 +15,16 @@
   <meta property="og:image" content="https://hassimiou07.github.io/Portfolio-Hassimiou/Img/hassimiou.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/geometries/RoundedBoxGeometry.js">
+  <link rel="modulepreload" href="js/3d/kit.js">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="stylesheet" href="Css/style.css">
+  <link rel="stylesheet" href="Css/3d.css">
   <link rel="stylesheet" href="Css/themes.css">
 </head>
 <body class="">
@@ -41,12 +47,15 @@
   </header>
   <main id="main">
 <section class="page-head container">
+      <div>
       <p class="prompt"><span class="prompt__ps">$</span> cat about.md</p>
       <h1>À propos</h1>
       <p class="lead">Cybersécurité · DevSecOps · Pentest éthique</p>
+      </div>
+      
     </section>
     <section class="container block about">
-      <div class="about__photo"><img src="Img/hassimiou.jpeg" alt="Portrait de Hassimiou BARRY" width="220" height="220"></div>
+      <div class="about__photo object3d" data-object="about" data-photo="Img/hassimiou.jpeg"><img src="Img/hassimiou.jpeg" alt="Portrait de Hassimiou BARRY" width="220" height="220"></div>
       <div>
         <p>Bonjour ! Je suis Hassimiou BARRY, étudiant en 2ème année de BUT Informatique à l'IUT2 de Grenoble. Je suis passionné de cybersécurité, de réseaux et de développement, et je veux devenir pentester éthique.</p>
         <p>Je combine une expérience pratique en IT (réseaux d'entreprise, sécurité physique et logique, projets d'équipe) avec des compétences modernes en développement. Je cherche un stage DevSecOps ou cybersécurité pour avril 2027.</p>
@@ -150,5 +159,6 @@
   </footer>
   <script src="js/site.js" defer></script>
 
+  <script type="module" src="js/3d/hero.js"></script>
 </body>
 </html>

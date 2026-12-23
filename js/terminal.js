@@ -12,7 +12,10 @@
   const PS1 = 'visiteur@portfolio:~$';
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let skipping = reduceMotion;
+  // L'animation complète ne joue qu'à la première visite : ensuite, la carte s'affiche tout de suite.
+  let seen = false;
+  try { seen = !!sessionStorage.getItem('terminal-vu'); sessionStorage.setItem('terminal-vu', '1'); } catch (err) { /* stockage indisponible */ }
+  let skipping = reduceMotion || seen;
   let booting = true;
   const pending = new Set();
 
@@ -61,14 +64,15 @@
     scrollDown();
   };
 
-  async function typeCommand(text, speed = 32) {
+  async function typeCommand(text, speed = 9) {
     const cmd = el('span', { class: 'cmd' });
     const caret = el('span', { class: 'caret' });
     out.appendChild(el('div', { class: 'line' }, el('span', { class: 'ps1', text: PS1 }), cmd, caret));
     for (const ch of text) {
       cmd.textContent += ch;
+      if (!skipping) document.dispatchEvent(new CustomEvent('terminal:key', { detail: ch }));
       scrollDown();
-      await sleep(speed + Math.random() * 28);
+      await sleep(speed + Math.random() * 12);
     }
     caret.remove();
   }
@@ -80,9 +84,10 @@
 
   /* ---------- Animation de démarrage ---------- */
   async function boot() {
-    await sleep(350);
+    await window.stageReady;
+    await sleep(150);
     await typeCommand('sudo apt install portfolio-hassimiou');
-    await sleep(350);
+    await sleep(100);
     const steps = [
       ['[sudo] mot de passe pour visiteur : ********', 'dim'],
       ['Lecture des listes de paquets... Fait', ''],
@@ -94,23 +99,23 @@
     ];
     for (const [text, cls] of steps) {
       line(text, cls);
-      await sleep(210);
+      await sleep(55);
     }
     const bar = line('', 'dim');
     for (let i = 0; i <= 20; i += 1) {
       bar.textContent = `Dépaquetage de portfolio-hassimiou [${'#'.repeat(i)}${'.'.repeat(20 - i)}] ${i * 5}%`;
       scrollDown();
-      await sleep(42);
+      await sleep(16);
     }
     line('Paramétrage de portfolio-hassimiou (2026.1) ...', '');
-    await sleep(320);
+    await sleep(80);
     line('✔ Installation terminée.', 'ok');
     gap();
-    await sleep(380);
+    await sleep(80);
     await typeCommand('portfolio --carte');
-    await sleep(300);
+    await sleep(80);
     showCard();
-    await sleep(500);
+    await sleep(80);
     line('Tapez help pour lister les commandes, ou utilisez le menu en haut.', 'dim');
     gap();
   }
@@ -281,6 +286,7 @@
     out.setAttribute('aria-busy', 'false');
     skipBtn.hidden = true;
     form.hidden = false;
+    document.dispatchEvent(new CustomEvent('terminal:ready'));
     if (window.matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
     scrollDown();
   });

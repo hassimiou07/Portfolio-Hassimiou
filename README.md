@@ -13,8 +13,12 @@ Les pages HTML sont **générées** à partir d'un fichier de données, pour que
 | `data/site.js` | Tout le contenu : profil, projets, compétences, pentest |
 | `tools/build.js` | Générateur de pages (Node.js, aucune dépendance) |
 | `Css/style.css` | Tout le style (thème terminal sombre) |
+| `Css/3d.css` | Relief : scène d'accueil, cartes, boutons, objets des en-têtes |
 | `Css/themes.css` | Couleurs alternatives, généré depuis `data/site.js` |
 | `js/site.js` | Menu mobile, filtre des projets, formulaire de contact |
+| `js/3d/kit.js` | Les objets 3D (écran, clavier, serveur, cadenas...), modelés en code |
+| `js/3d/room.js` | Le bureau 3D de l'accueil : lumières, caméra, clics |
+| `js/3d/hero.js` | L'objet 3D des autres pages |
 | `js/terminal.js` | Terminal interactif de la page d'accueil |
 
 ## Modifier le contenu
@@ -38,6 +42,10 @@ Les pages HTML sont **générées** à partir d'un fichier de données, pour que
 Les fichiers `.html` à la racine et dans `projects/`, `Pentest/` et `Skills/` sont écrasés à chaque génération : ne pas les modifier à la main.
 
 Les compétences et les projets sont réunis sur `Projects.html`. Les anciennes pages `Skills.html` et `Skills/*.html` ne sont plus que des redirections vers cette page, pour ne casser aucun ancien lien.
+
+## La 3D
+
+Le rendu utilise three.js (version figée, chargée depuis jsDelivr). Sans WebGL, ou si three.js ne se charge pas, le site affiche la version simple avec le même terminal. Les animations sont réduites si le système le demande.
 
 ## Thèmes de couleurs
 
