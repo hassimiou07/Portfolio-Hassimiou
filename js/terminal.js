@@ -116,7 +116,7 @@
     await sleep(80);
     showCard();
     await sleep(80);
-    line('Tapez help pour lister les commandes, ou utilisez le menu en haut.', 'dim');
+    line('Tapez help pour lister les commandes, exit pour quitter le terminal.', 'dim');
     gap();
   }
 
@@ -159,6 +159,7 @@
         ['theme <nom>', 'changer les couleurs du site (theme pour la liste)'],
         ['neofetch', 'réafficher la carte de visite'],
         ['clear', "effacer l'écran"],
+        ['exit', 'quitter le terminal (ou touche Échap)'],
       ]);
     },
     about() {
@@ -244,7 +245,14 @@
     date() { line(new Date().toLocaleString('fr-FR')); },
     history() { history.forEach((h, i) => line(`${String(i + 1).padStart(3)}  ${h}`, 'dim')); },
     clear() { out.textContent = ''; },
-    exit() { line("Impossible de quitter ce terminal : utilisez le menu en haut pour naviguer.", 'warn'); },
+    exit() {
+      if (document.documentElement.classList.contains('is-3d')) {
+        line('Retour au bureau.', 'ok');
+        document.dispatchEvent(new CustomEvent('terminal:exit'));
+        return;
+      }
+      line("Impossible de quitter ce terminal : utilisez le menu en haut pour naviguer.", 'warn');
+    },
     sudo() {
       line("visiteur n'est pas dans le fichier sudoers. Cet incident sera signalé.", 'err');
       line('(Rassurez-vous : tout est public ici.)', 'dim');
@@ -273,7 +281,7 @@
     histIndex = history.length;
     const [name, ...args] = text.split(/\s+/);
     const key = name.toLowerCase();
-    const aliases = { projets: 'projects', competences: 'skills', aide: 'help', '?': 'help', contacts: 'contact', themes: 'theme', couleur: 'theme', couleurs: 'theme' };
+    const aliases = { quit: 'exit', quitter: 'exit', logout: 'exit', fermer: 'exit', projets: 'projects', competences: 'skills', aide: 'help', '?': 'help', contacts: 'contact', themes: 'theme', couleur: 'theme', couleurs: 'theme' };
     const fn = commands[aliases[key] || key];
     if (fn && Object.prototype.hasOwnProperty.call(commands, aliases[key] || key)) fn(args);
     else line(`bash: ${name} : commande introuvable. Tapez help.`, 'err');

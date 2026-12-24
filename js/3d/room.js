@@ -11,7 +11,6 @@ const terminal = document.querySelector('.terminal');
 const input = document.getElementById('cmd');
 const links = Array.from(document.querySelectorAll('.stage-link'));
 const enterBtn = document.getElementById('stage-enter');
-const backBtn = document.getElementById('stage-back');
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const PX = 0.01; // 100 pixels du terminal = 1 unité de la scène
@@ -289,7 +288,6 @@ async function start() {
     if (mode === next) return;
     mode = next;
     root.classList.toggle('is-focus', next === 'focus');
-    backBtn.hidden = next !== 'focus';
     if (next === 'focus') {
       setHover(null);
       if (!input.closest('[hidden]') && window.matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
@@ -378,7 +376,8 @@ async function start() {
     setMode('desk');
     enterBtn.focus({ preventScroll: true });
   };
-  backBtn.addEventListener('click', leave);
+  document.getElementById('term-quit').addEventListener('click', leave);
+  document.addEventListener('terminal:exit', leave);
   const pills = ['term-close', 'term-min', 'term-full'].map((id) => document.getElementById(id));
   pills[0].disabled = false;
   pills[1].disabled = false;

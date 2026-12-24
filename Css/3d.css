@@ -127,7 +127,7 @@ a.chip { border: 0; background: var(--panel-2); box-shadow: 0 4px 0 var(--edge);
 .stage-intro h1 { font-size: clamp(2rem, 3.5vw, 3.25rem); line-height: 1.04; margin-bottom: 0.4em; }
 .stage-intro p { margin-bottom: 0.7em; }
 .stage-intro .role { font-size: 1.05rem; color: var(--text); }
-.stage-link, .stage-back { display: none; }
+.stage-link, .terminal__quit { display: none; }
 
 body.home { overflow: auto; }
 body.home main { height: auto; padding: 0; }
@@ -159,7 +159,6 @@ html:not(.is-3d):not(.want-3d) #stage-enter { display: none; }
 }
 .is-3d .stage-link:hover, .is-3d .stage-link.is-hot { background: var(--green); text-decoration: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 0 var(--edge-accent), 0 10px 14px rgba(0, 0, 0, 0.5); }
 .is-focus .stage-link, .is-flying .stage-link { opacity: 0; visibility: hidden; }
-.is-3d .stage-back:not([hidden]) { display: inline-flex; position: absolute; z-index: 4; left: 18px; bottom: 20px; }
 
 /* Le terminal dans le tube cathodique */
 .is-3d .terminal {
@@ -214,8 +213,22 @@ html:not(.is-3d):not(.want-3d) #stage-enter { display: none; }
 .is-3d .dots button:hover { filter: brightness(1.2); transform: scale(1.18); }
 .is-3d .dots button:active { transform: translateY(2px); }
 .is-3d:not(.is-focus) .dots button { pointer-events: none; }
-/* Sur grand écran, les pastilles suffisent ; ce bouton cacherait la ligne de saisie. */
-@media (min-width: 760px) { .is-3d .stage-back:not([hidden]) { display: none; } }
 
 /* Décor d'attente : mur et bureau, visibles dès le premier affichage */
 .want-3d #stage, .is-3d #stage { background: linear-gradient(#0a222b 0, #0c2832 71%, #4a2a18 71.3%, #7a4627 100%); }
+
+/* Sortie du terminal : bouton écrit en toutes lettres et symboles sur les pastilles */
+.is-focus .terminal__quit {
+  display: inline-flex; align-items: center; gap: 9px; position: relative; font-family: var(--mono); font-size: 0.88rem; font-weight: 700; white-space: nowrap; cursor: pointer;
+  color: #04130c; background: var(--green); border: 0; border-radius: 8px; padding: 7px 12px; box-shadow: 0 3px 0 var(--edge-accent);
+}
+.terminal__quit::after { content: ""; position: absolute; inset: -8px; }
+.terminal__quit:hover { background: color-mix(in srgb, var(--green) 78%, #fff); }
+.terminal__quit:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--edge-accent); }
+.terminal__quit kbd { font: inherit; font-size: 0.76rem; background: rgba(0, 0, 0, 0.16); border-radius: 5px; padding: 2px 7px; }
+.is-focus .terminal__skip { display: none; }
+.is-3d .dots button { display: grid; place-items: center; font: 700 13px/1 var(--mono); color: rgba(0, 0, 0, 0.68); }
+#term-close::before { content: "×"; }
+#term-min::before { content: "–"; }
+#term-full::before { content: "+"; }
+@media (pointer: coarse), (max-width: 760px) { .terminal__quit kbd { display: none; } }

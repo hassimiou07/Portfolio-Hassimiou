@@ -557,7 +557,6 @@ function homePage() {
       </div>
     </section>
     ${objects.map(([id, href, label]) => `<a class="stage-link" data-object="${id}" href="${href}">${label}</a>`).join('\n    ')}
-    <button class="btn btn--ghost stage-back" type="button" id="stage-back" hidden><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Revenir au bureau</button>
     <section class="terminal" aria-label="Terminal du portfolio">
       <div class="terminal__bar">
         <span class="dots">
@@ -567,6 +566,7 @@ function homePage() {
         </span>
         <span class="terminal__title">visiteur@portfolio: ~</span>
         <button class="terminal__skip" id="skip" type="button">Passer l'animation</button>
+        <button class="terminal__quit" id="term-quit" type="button"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Quitter le terminal <kbd>Échap</kbd></button>
       </div>
       <div class="terminal__screen" id="screen">
         <div id="out" role="log" aria-live="polite" aria-busy="true"></div>
